@@ -254,6 +254,7 @@ python tools/build_geom_cache.py # GeoJSON → pickle 几何缓存（加速启�
 - 导入 CSV / GeoJSON / Shapefile 的点、线、面均成功；样点自动按“名称”字段标注；保存工程再读回后图框/图层/整饰/导入几何完整。
 - 自动布局覆盖 10 类检索：于都县、赣州市、江西省、海淀区、中国、Japan、California、世界、Russia、Singapore。
 - 交互测试通过：拖拽平移地图、拖拽标题元素、撤销/重做、图层勾选、投影切换与撤销、导入并导出。
+- **1.0.0 打包验证**：`GeoLocator.spec` 单文件 exe 打包成功（451.5 MB，版本资源 1.0.0.0）；用同一分析的 onedir 变体执行冻结运行时 `--smoke-test` 通过：于都县初稿（3 个图框/18 个图层、预置 z11 高清 DEM 命中）导出 100 dpi PNG 709×551，耗时约 6.5 s。源码侧 `gui_smoke.py`、`test_import_loader.py`、`test_interactions.py` 与 `python main.py --smoke-test` 均复测通过。
 - 世界/国家/省/市县四类主图投影推荐均按预期给出；"吉林" 返回吉林省与吉林市两个候选。
 - UI 重做验证（详见 `docs/ui_redesign.md`）：深色系统调色板下强制浅色主题，`WindowText=#1d1d1f`，截图与正常启动一致；复选框/下拉箭头图标正常。自由缩放 main 图框 92.21×116.00 → 104.48×121.11 mm 并可撤销；Shift 约束缩放前后长宽比均为 0.7949；“按地图内容适配宽高比”计算误差 < 1e-6。
 
@@ -266,5 +267,5 @@ python tools/build_geom_cache.py # GeoJSON → pickle 几何缓存（加速启�
 - 图框右下角手柄默认为自由宽高缩放；如果手动改成了与地图内容不一致的宽高比，地图在框内等比适配并留白（可用“按地图内容适配宽高比”恢复）。
 - 地形底图为概览级 DEM（世界 z5 约 5–10 km/像素、中国 z7 约 1.2 km/像素）；只做分层设色与山体阴影，不能替代精细 DEM 分析；色带是全局固定高程色标，不随图幅自动调整。
 - 数据边界是以公开 GeoJSON 为源的开发/科研底图；正式出版物请以自然资源部标准地图为准并填写审图号。
-- 本版本未打包成单文件 `.exe`：通过 `run.bat` / `python main.py` 运行；PySide6 已内置在 `.deps`。如需绿色版 exe，可在本环境用 PyInstaller 打包（把 `.deps`、`assets` 与 `data/builtin` 一并收集）。
+- **单文件 exe** 的体积约 452 MB（内置 Qt/Python/GDAL 与数据），首次启动需解压到系统临时目录，通常需几秒到十几秒；仅支持 Windows 10/11 x64。若单位终端限制 `%TEMP%` 解压，请改用源代码运行，或把 `%TEMP%`/`%TMP%` 指向可写目录后启动。
 - 本工具在 Windows 上使用系统自带中文字体（宋体/微软雅黑等）；其他平台需自备相应字体。
