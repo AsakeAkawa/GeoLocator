@@ -1,0 +1,22 @@
+# local build/runtime caches (reproducible)
+.deps/
+.builddeps/
+.tmp/
+.cache/
+build/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+pip-build.log
+build.log
+*.whl
+# local Git/PyInstaller artefacts
+*.manifest
+
+# temporary diagnostics
+GeoLocator-debug.spec
+debug-build.log
+
+GeoLocator-dir.spec
+
